@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Gaming Horizon | Sign Up</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			min-height: 100vh;
+			display: flex;
+			flex-direction: column;
+			background:
+				radial-gradient(circle at 15% 20%, rgba(242, 0, 180, 0.28), transparent 40%),
+				radial-gradient(circle at 85% 80%, rgba(138, 52, 222, 0.35), transparent 45%),
+				radial-gradient(circle at 80% 15%, rgba(255, 110, 127, 0.18), transparent 35%),
+				linear-gradient(135deg, #0b0414 0%, #1d0933 50%, #0d0618 100%);
+			font-family: Calibri, "Segoe UI", sans-serif;
+			color: #ffffff;
+		}
+
+		a {
+			text-decoration: none;
+			color: inherit;
+		}
+
+		/* Matching Navigation Header */
+		header {
+			width: 100%;
+			padding: 18px 60px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			background: rgba(13, 6, 24, 0.72);
+			backdrop-filter: blur(10px);
+			border-bottom: 1px solid rgba(198, 0, 219, 0.25);
+		}
+
+		.logo {
+			font-size: 24px;
+			font-weight: 800;
+			letter-spacing: 2px;
+			color: #ffffff;
+			text-shadow: 0 0 12px rgba(198, 0, 219, 0.8);
+		}
+
+		.logo span {
+			color: #C600DB;
+		}
+
+		nav ul {
+			list-style: none;
+			display: flex;
+			gap: 26px;
+		}
+
+		nav a {
+			font-size: 15px;
+			font-weight: 600;
+			letter-spacing: 1px;
+			color: #e2d9f3;
+			transition: color 0.25s ease, text-shadow 0.25s ease;
+		}
+
+		nav a:hover,
+		nav a.active {
+			color: #F200B4;
+			text-shadow: 0 0 10px rgba(242, 0, 180, 0.7);
+		}
+
+		/* Centered Card Wrapper */
+		.page-wrapper {
+			flex: 1;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 40px 20px;
+		}
+
+		/* Glassmorphism Auth Box */
+		.login-box {
+			width: 100%;
+			max-width: 420px;
+			padding: 42px 36px;
+			background: rgba(20, 8, 36, 0.72);
+			backdrop-filter: blur(16px);
+			border-radius: 22px;
+			border: 1px solid rgba(198, 0, 219, 0.45);
+			box-shadow:
+				0 15px 40px rgba(0, 0, 0, 0.55),
+				0 0 30px rgba(138, 52, 222, 0.25);
+		}
+
+		.login-box h1 {
+			text-align: center;
+			font-family: "Bahnschrift Condensed", "Segoe UI", sans-serif;
+			font-size: 42px;
+			letter-spacing: 3px;
+			margin-bottom: 6px;
+			background: linear-gradient(90deg, #ffffff, #f29eff, #F200B4);
+			background-clip: text;
+			-webkit-text-fill-color: transparent;
+		}
+
+		.subtitle {
+			text-align: center;
+			font-size: 15px;
+			color: #c2b2d9;
+			margin-bottom: 30px;
+		}
+
+		/* Form Inputs */
+		.input-group {
+			margin-bottom: 20px;
+		}
+
+		.input-group label {
+			display: block;
+			font-size: 14px;
+			font-weight: 600;
+			color: #e0d1f5;
+			margin-bottom: 8px;
+			letter-spacing: 0.5px;
+		}
+
+		.input-group input {
+			width: 100%;
+			padding: 13px 16px;
+			background: rgba(255, 255, 255, 0.06);
+			border: 1px solid rgba(138, 52, 222, 0.45);
+			border-radius: 12px;
+			color: #ffffff;
+			font-size: 15px;
+			font-family: inherit;
+			outline: none;
+			transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+		}
+
+		.input-group input::placeholder {
+			color: #8f7da8;
+		}
+
+		.input-group input:focus {
+			border-color: #F200B4;
+			background: rgba(255, 255, 255, 0.1);
+			box-shadow: 0 0 14px rgba(242, 0, 180, 0.35);
+		}
+
+		/* Remember Me & Forgot Password Row */
+		.options-row {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			font-size: 14px;
+			margin: 10px 0 26px;
+			color: #d6c8eb;
+		}
+
+		.remember-me {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			cursor: pointer;
+		}
+
+		.remember-me input[type="checkbox"] {
+			accent-color: #F200B4;
+			width: 15px;
+			height: 15px;
+			cursor: pointer;
+		}
+
+		.forgot-link {
+			color: #e09eff;
+			transition: color 0.2s ease;
+		}
+
+		.forgot-link:hover {
+			color: #F200B4;
+			text-decoration: underline;
+		}
+
+		/* Submit Button */
+		.sub-btn {
+			width: 100%;
+			padding: 14px;
+			border: none;
+			border-radius: 14px;
+			background: linear-gradient(90deg, #8A34DE, #C600DB, #F200B4);
+			color: #ffffff;
+			font-family: "Bahnschrift Condensed", Calibri, sans-serif;
+			font-size: 20px;
+			font-weight: bold;
+			letter-spacing: 2px;
+			cursor: pointer;
+			box-shadow: 0 6px 20px rgba(198, 0, 219, 0.45);
+			transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
+		}
+
+		.sub-btn:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 10px 26px rgba(242, 0, 180, 0.65);
+			filter: brightness(1.1);
+		}
+
+		/* Register Link */
+		.register-text {
+			text-align: center;
+			margin-top: 24px;
+			font-size: 14px;
+			color: #c2b2d9;
+		}
+
+		.register-text a {
+			color: #F200B4;
+			font-weight: bold;
+			margin-left: 5px;
+			transition: text-shadow 0.2s ease;
+		}
+
+		.register-text a:hover {
+			text-decoration: underline;
+			text-shadow: 0 0 10px rgba(242, 0, 180, 0.7);
+		}
+
+		@media (max-width: 768px) {
+			header {
+				padding: 15px 25px;
+				flex-direction: column;
+				gap: 12px;
+			}
+
+			nav ul {
+				gap: 16px;
+				flex-wrap: wrap;
+				justify-content: center;
+			}
+
+			.login-box {
+				padding: 32px 24px;
+			}
+		}
+	</style>
+</head>
+<body>
+
+	<!-- Header -->
+	<header>
+		<a href="index.html" class="logo">GAMING <span>HORIZON</span></a>
+		<nav>
+			<ul>
+				<li><a href="index.html">HOME</a></li>
+				<li><a href="sign up.html">SIGN UP</a></li>
+				<li><a href="games page.html">GAMES</a></li>
+				<li><a href="mylibrary.html">MY LIBRARY</a></li>
+				<li><a href="bag.html">BAG</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<!-- Sign Up Card -->
+	<div class="page-wrapper">
+		<div class="login-box">
+			<h1>SIGN UP</h1>
+			<p class="subtitle">Access your Gaming Horizon account</p>
+
+			<form action="">
+				<div class="input-group">
+					<label for="email">Email ID</label>
+					<input type="email" id="email" placeholder="Enter your email" required>
+				</div>
+
+				<div class="input-group">
+					<label for="password">Password</label>
+					<input type="password" id="password" placeholder="Enter your password" required>
+				</div>
+
+				<div class="options-row">
+					<label class="remember-me">
+						<input type="checkbox" name="remember" value="Remember me">
+						Remember me
+					</label>
+					<a href="#" class="forgot-link">Forgot Password?</a>
+				</div>
+
+				<button type="submit" class="sub-btn">LOGIN</button>
+
+				<p class="register-text">
+					Don't have an account? <a href="#">Register</a>
+				</p>
+			</form>
+		</div>
+	</div>
+
+</body>
+</html>

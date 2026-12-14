@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Gaming Horizon | Bag</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			min-height: 100vh;
+			display: flex;
+			flex-direction: column;
+			background:
+				radial-gradient(circle at 15% 20%, rgba(242, 0, 180, 0.25), transparent 40%),
+				radial-gradient(circle at 85% 80%, rgba(138, 52, 222, 0.35), transparent 45%),
+				linear-gradient(135deg, #0b0414 0%, #1d0933 50%, #0d0618 100%);
+			font-family: Calibri, "Segoe UI", sans-serif;
+			color: #ffffff;
+		}
+
+		a {
+			text-decoration: none;
+			color: inherit;
+		}
+
+		/* Header */
+		header {
+			width: 100%;
+			padding: 18px 60px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			background: rgba(13, 6, 24, 0.78);
+			backdrop-filter: blur(10px);
+			border-bottom: 1px solid rgba(198, 0, 219, 0.25);
+		}
+
+		.logo {
+			font-size: 24px;
+			font-weight: 800;
+			letter-spacing: 2px;
+			color: #ffffff;
+			text-shadow: 0 0 12px rgba(198, 0, 219, 0.8);
+		}
+
+		.logo span {
+			color: #C600DB;
+		}
+
+		nav ul {
+			list-style: none;
+			display: flex;
+			gap: 26px;
+		}
+
+		nav a {
+			font-size: 15px;
+			font-weight: 600;
+			letter-spacing: 1px;
+			color: #e2d9f3;
+			transition: color 0.25s ease, text-shadow 0.25s ease;
+		}
+
+		nav a:hover,
+		nav a.active {
+			color: #F200B4;
+			text-shadow: 0 0 10px rgba(242, 0, 180, 0.7);
+		}
+
+		/* Empty State Container */
+		.empty-wrapper {
+			flex: 1;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 40px 20px;
+		}
+
+		.empty-card {
+			width: 100%;
+			max-width: 500px;
+			padding: 50px 36px;
+			text-align: center;
+			background: rgba(20, 8, 36, 0.72);
+			backdrop-filter: blur(16px);
+			border-radius: 22px;
+			border: 1px solid rgba(198, 0, 219, 0.45);
+			box-shadow:
+				0 15px 40px rgba(0, 0, 0, 0.55),
+				0 0 30px rgba(138, 52, 222, 0.22);
+		}
+
+		.icon-circle {
+			width: 84px;
+			height: 84px;
+			margin: 0 auto 22px;
+			border-radius: 50%;
+			background: linear-gradient(135deg, rgba(138, 52, 222, 0.35), rgba(242, 0, 180, 0.35));
+			border: 1px solid rgba(242, 0, 180, 0.5);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			box-shadow: 0 0 20px rgba(242, 0, 180, 0.3);
+		}
+
+		.icon-circle svg {
+			width: 40px;
+			height: 40px;
+			stroke: #f5b8ff;
+		}
+
+		.empty-card h1 {
+			font-family: "Bahnschrift Condensed", "Segoe UI", sans-serif;
+			font-size: 40px;
+			letter-spacing: 2px;
+			margin-bottom: 12px;
+			background: linear-gradient(90deg, #ffffff, #f29eff, #F200B4);
+			background-clip: text;
+			-webkit-text-fill-color: transparent;
+		}
+
+		.empty-card p {
+			font-size: 16px;
+			color: #c8b8de;
+			margin-bottom: 30px;
+			line-height: 1.6;
+		}
+
+		.browse-btn {
+			display: inline-block;
+			background: linear-gradient(90deg, #8A34DE, #C600DB, #F200B4);
+			color: #ffffff;
+			font-family: "Bahnschrift Condensed", Calibri, sans-serif;
+			font-size: 20px;
+			font-weight: bold;
+			letter-spacing: 1.5px;
+			padding: 13px 36px;
+			border-radius: 14px;
+			box-shadow: 0 6px 20px rgba(198, 0, 219, 0.45);
+			transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
+		}
+
+		.browse-btn:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 10px 26px rgba(242, 0, 180, 0.65);
+			filter: brightness(1.1);
+		}
+
+		@media (max-width: 768px) {
+			header {
+				padding: 15px 25px;
+				flex-direction: column;
+				gap: 12px;
+			}
+
+			nav ul {
+				gap: 16px;
+				flex-wrap: wrap;
+				justify-content: center;
+			}
+		}
+	</style>
+</head>
+<body>
+
+	<header>
+		<a href="index.html" class="logo">GAMING <span>HORIZON</span></a>
+		<nav>
+			<ul>
+				<li><a href="index.html">HOME</a></li>
+				<li><a href="sign up.html">SIGN UP</a></li>
+				<li><a href="games page.html">GAMES</a></li>
+				<li><a href="mylibrary.html">MY LIBRARY</a></li>
+				<li><a href="bag.html">BAG</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<div class="empty-wrapper">
+		<div class="empty-card">
+			<div class="icon-circle">
+				<svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+					<line x1="3" y1="6" x2="21" y2="6"></line>
+					<path d="M16 10a4 4 0 0 1-8 0"></path>
+				</svg>
+			</div>
+			<h1>NOTHING IN YOUR BAG</h1>
+			<p>Your shopping bag is currently empty. Explore our collection of popular games and grab your favorite titles at discounted prices!</p>
+			<a href="games page.html" class="browse-btn">EXPLORE GAMES</a>
+		</div>
+	</div>
+
+</body>
+</html>

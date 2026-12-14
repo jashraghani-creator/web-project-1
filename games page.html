@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Gaming Horizon | Games</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			min-height: 100vh;
+			background:
+				radial-gradient(circle at 15% 15%, rgba(242, 0, 180, 0.22), transparent 40%),
+				radial-gradient(circle at 85% 85%, rgba(138, 52, 222, 0.3), transparent 45%),
+				linear-gradient(135deg, #0b0414 0%, #260E3D 50%, #0d0618 100%);
+			font-family: Calibri, "Segoe UI", sans-serif;
+			color: white;
+		}
+
+		a {
+			text-decoration: none;
+			color: inherit;
+		}
+
+		/* Header */
+		header {
+			position: sticky;
+			top: 0;
+			width: 100%;
+			padding: 18px 60px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			background: rgba(13, 6, 24, 0.78);
+			backdrop-filter: blur(10px);
+			border-bottom: 1px solid rgba(198, 0, 219, 0.25);
+			z-index: 1000;
+		}
+
+		.logo {
+			font-size: 24px;
+			font-weight: 800;
+			letter-spacing: 2px;
+			color: #ffffff;
+			text-shadow: 0 0 12px rgba(198, 0, 219, 0.8);
+		}
+
+		.logo span {
+			color: #C600DB;
+		}
+
+		nav ul {
+			list-style: none;
+			display: flex;
+			gap: 26px;
+		}
+
+		nav a {
+			font-size: 15px;
+			font-weight: 600;
+			letter-spacing: 1px;
+			color: #e2d9f3;
+			transition: color 0.25s ease, text-shadow 0.25s ease;
+		}
+
+		nav a:hover,
+		nav a.active {
+			color: #F200B4;
+			text-shadow: 0 0 10px rgba(242, 0, 180, 0.7);
+		}
+
+		/* Page Content */
+		main {
+			padding: 40px 25px 60px;
+		}
+
+		h1 {
+			text-align: center;
+			font-family: "Bahnschrift Condensed", Calibri, sans-serif;
+			font-size: 64px;
+			letter-spacing: 3px;
+			margin-bottom: 12px;
+			background: linear-gradient(90deg, #ffffff, #f29eff, #F200B4);
+			background-clip: text;
+			-webkit-text-fill-color: transparent;
+		}
+
+		.title-bar {
+			width: 90px;
+			height: 5px;
+			background: linear-gradient(90deg, #8A34DE, #F200B4);
+			margin: 0 auto 45px;
+			border-radius: 5px;
+		}
+
+		/* Horizontal Grid Layout */
+		.games-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+			gap: 24px;
+			max-width: 1200px;
+			margin: 0 auto;
+		}
+
+		/* Individual Game Card */
+		.game-card {
+			position: relative;
+			display: block;
+			aspect-ratio: 3 / 4;
+			border-radius: 12px;
+			overflow: hidden;
+			background-color: #160824;
+			border: 1px solid rgba(138, 52, 222, 0.35);
+			box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+			transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+		}
+
+		.game-card:hover {
+			transform: translateY(-6px);
+			border-color: #F200B4;
+			box-shadow: 0 10px 25px rgba(198, 0, 219, 0.5);
+		}
+
+		.game-card img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			display: block;
+			transition: filter 0.3s ease, transform 0.3s ease;
+		}
+
+		.game-card:hover img {
+			filter: blur(4px) brightness(0.45);
+			transform: scale(1.05);
+		}
+
+		.game-title {
+			position: absolute;
+			inset: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			text-align: center;
+			padding: 15px;
+			font-family: "Agency FB", Calibri, sans-serif;
+			font-size: 26px;
+			font-weight: bold;
+			color: white;
+			opacity: 0;
+			transition: opacity 0.3s ease;
+		}
+
+		.game-card:hover .game-title {
+			opacity: 1;
+		}
+
+		/* Footer */
+		footer {
+			background: #0b0414;
+			border-top: 2px solid #8A34DE;
+			padding: 50px 60px 25px;
+			margin-top: 40px;
+		}
+
+		.footer-container {
+			max-width: 1200px;
+			margin: 0 auto;
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+			gap: 35px;
+			margin-bottom: 35px;
+		}
+
+		.footer-col h3 {
+			font-size: 20px;
+			margin-bottom: 14px;
+			color: #e09eff;
+		}
+
+		.footer-col p {
+			color: #b7a8cc;
+			font-size: 15px;
+			line-height: 1.6;
+		}
+
+		.footer-col ul {
+			list-style: none;
+			padding: 0;
+			margin: 0;
+		}
+
+		.footer-col ul li {
+			margin-bottom: 8px;
+		}
+
+		.footer-col ul a {
+			color: #b7a8cc;
+			font-size: 15px;
+			text-decoration: none;
+			transition: color 0.2s ease;
+		}
+
+		.footer-col ul a:hover {
+			color: #F200B4;
+		}
+
+		.footer-bottom {
+			text-align: center;
+			padding-top: 20px;
+			border-top: 1px solid rgba(255, 255, 255, 0.1);
+			color: #8c7ca3;
+			font-size: 14px;
+		}
+
+		@media (max-width: 768px) {
+			header {
+				padding: 15px 25px;
+				flex-direction: column;
+				gap: 12px;
+			}
+
+			nav ul {
+				gap: 16px;
+				flex-wrap: wrap;
+				justify-content: center;
+			}
+
+			footer {
+				padding-left: 25px;
+				padding-right: 25px;
+			}
+		}
+	</style>
+</head>
+<body>
+
+	<header>
+		<a href="index.html" class="logo">GAMING <span>HORIZON</span></a>
+		<nav>
+			<ul>
+				<li><a href="index.html">HOME</a></li>
+				<li><a href="sign up.html">SIGN UP</a></li>
+				<li><a href="games page.html" class="active">GAMES</a></li>
+				<li><a href="mylibrary.html">MY LIBRARY</a></li>
+				<li><a href="bag.html">BAG</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<main>
+		<h1>GAMES</h1>
+		<div class="title-bar"></div>
+
+		<div class="games-grid">
+			<a href="gta vice city page.html" class="game-card">
+				<img src="images\gtavc\gtavc_cover.jpg" alt="Grand Theft Auto Vice City">
+				<div class="game-title">Grand Theft Auto Vice City</div>
+			</a>
+
+			<a href="gta 5.html" class="game-card">
+				<img src="images\gta5\gtav_cover.jpg" alt="Grand Theft Auto V">
+				<div class="game-title">Grand Theft Auto V</div>
+			</a>
+
+			<a href="Human fall flat page.html" class="game-card">
+				<img src="images\humanfallflat\human_cover.jpg" alt="Human Fall Flat">
+				<div class="game-title">Human Fall Flat</div>
+			</a>
+
+			<a href="Call of Duty.html" class="game-card">
+				<img src="images\callofduty\cod_cover.jpg" alt="Call Of Duty">
+				<div class="game-title">Call Of Duty</div>
+			</a>
+
+			<a href="black myth wukong.html" class="game-card">
+				<img src="images\blackmythwukong\bmw_cover.jpg" alt="Black Myth Wukong">
+				<div class="game-title">Black Myth Wukong</div>
+			</a>
+
+			<a href="Red dead redemption.html" class="game-card">
+				<img src="images\rdr2\rdr_cover.jpg" alt="Red Dead Redemption 2">
+				<div class="game-title">Red Dead Redemption 2</div>
+			</a>
+		</div>
+	</main>
+
+	<!-- Footer -->
+	<footer>
+		<div class="footer-container">
+			<div class="footer-col">
+				<div class="logo" style="margin-bottom: 12px;">GAMING <span>HORIZON</span></div>
+				<p>Your ultimate destination for popular games, seasonal discounts, and exciting gamer giveaways.</p>
+			</div>
+
+			<div class="footer-col">
+				<h3>Quick Links</h3>
+				<ul>
+					<li><a href="index.html">Home</a></li>
+					<li><a href="games page.html">Games</a></li>
+					<li><a href="sign up.html">Sign Up</a></li>
+					<li><a href="mylibrary.html">My Library</a></li>
+				</ul>
+			</div>
+
+			<div class="footer-col">
+				<h3>Explore</h3>
+				<ul>
+					<li><a href="index.html#why-us">Why Choose Us</a></li>
+					<li><a href="index.html#members">Meet the Team</a></li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="footer-bottom">
+			© 2026 Gaming Horizon. Built by Jash Raghani, Prem Sajnani & Yayha Momin. All rights reserved.
+		</div>
+	</footer>
+
+</body>
+</html>

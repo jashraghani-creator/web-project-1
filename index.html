@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Gaming Horizon | Home</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			background: linear-gradient(135deg, #0d0618 0%, #260E3D 50%, #1a092e 100%);
+			color: #ffffff;
+			font-family: Calibri, "Segoe UI", sans-serif;
+			line-height: 1.6;
+		}
+
+		a {
+			text-decoration: none;
+			color: inherit;
+		}
+
+		/* Header / Navigation */
+		header {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			padding: 18px 60px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			background: rgba(13, 6, 24, 0.78);
+			backdrop-filter: blur(10px);
+			border-bottom: 1px solid rgba(198, 0, 219, 0.25);
+			z-index: 1000;
+		}
+
+		.logo {
+			font-size: 26px;
+			font-weight: 800;
+			letter-spacing: 2px;
+			color: #ffffff;
+			text-shadow: 0 0 12px rgba(198, 0, 219, 0.8);
+		}
+
+		.logo span {
+			color: #C600DB;
+		}
+
+		nav ul {
+			list-style: none;
+			display: flex;
+			gap: 28px;
+		}
+
+		nav a {
+			font-size: 15px;
+			font-weight: 600;
+			letter-spacing: 1px;
+			color: #e2d9f3;
+			transition: color 0.25s ease, text-shadow 0.25s ease;
+		}
+
+		nav a:hover,
+		nav a.active {
+			color: #F200B4;
+			text-shadow: 0 0 10px rgba(242, 0, 180, 0.7);
+		}
+
+		/* Hero Section */
+		.hero {
+			position: relative;
+			min-height: 100vh;
+			display: flex;
+			align-items: center;
+			padding: 120px 60px 60px;
+			background: 
+				linear-gradient(to right, rgba(10, 4, 20, 0.92) 30%, rgba(38, 14, 61, 0.65) 100%),
+				url("images/gamingsetup.jpg") center/cover no-repeat;
+		}
+
+		.hero-content {
+			max-width: 650px;
+		}
+
+		.hero-badge {
+			display: inline-block;
+			padding: 6px 16px;
+			margin-bottom: 18px;
+			font-size: 13px;
+			font-weight: bold;
+			letter-spacing: 1.5px;
+			text-transform: uppercase;
+			color: #f3c4ff;
+			background: rgba(138, 52, 222, 0.25);
+			border: 1px solid #8A34DE;
+			border-radius: 50px;
+		}
+
+		.hero h1 {
+			font-family: "Berlin Sans FB", "Segoe UI", sans-serif;
+			font-size: clamp(48px, 6vw, 76px);
+			line-height: 1.1;
+			margin-bottom: 20px;
+		}
+
+		.hero h1 span {
+			background: linear-gradient(90deg, #C600DB, #F200B4);
+			background-clip: text;
+			-webkit-text-fill-color: transparent;
+		}
+
+		.hero p {
+			font-size: 18px;
+			color: #d8cce8;
+			margin-bottom: 32px;
+			font-style: italic;
+		}
+
+		.get-now-btn {
+			display: inline-block;
+			background: linear-gradient(90deg, #8A34DE, #C600DB);
+			color: #ffffff;
+			font-family: "Bahnschrift Condensed", Calibri, sans-serif;
+			font-size: 20px;
+			font-weight: bold;
+			letter-spacing: 1px;
+			padding: 14px 38px;
+			border-radius: 14px;
+			box-shadow: 0 6px 20px rgba(198, 0, 219, 0.45);
+			transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
+		}
+
+		.get-now-btn:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 10px 28px rgba(242, 0, 180, 0.65);
+			filter: brightness(1.12);
+		}
+
+		/* Shared Section Styling */
+		section {
+			padding: 80px 60px;
+			max-width: 1200px;
+			margin: 0 auto;
+		}
+
+		.section-title {
+			text-align: center;
+			font-family: "Bahnschrift Condensed", Calibri, sans-serif;
+			font-size: 42px;
+			letter-spacing: 2px;
+			margin-bottom: 10px;
+		}
+
+		.title-bar {
+			width: 70px;
+			height: 4px;
+			background: linear-gradient(90deg, #8A34DE, #F200B4);
+			margin: 0 auto 40px;
+			border-radius: 4px;
+		}
+
+		/* Why Select Us Section */
+		.why-box {
+			background: rgba(255, 255, 255, 0.04);
+			border: 1px solid rgba(138, 52, 222, 0.35);
+			border-radius: 18px;
+			padding: 40px;
+			text-align: center;
+			font-size: 18px;
+			color: #e4d8f5;
+			font-style: italic;
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+			margin-bottom: 35px;
+		}
+
+		.features-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+			gap: 24px;
+		}
+
+		.feature-card {
+			background: rgba(20, 8, 36, 0.8);
+			border: 1px solid rgba(138, 52, 222, 0.3);
+			border-radius: 14px;
+			padding: 26px;
+			text-align: center;
+			transition: transform 0.25s ease, border-color 0.25s ease;
+		}
+
+		.feature-card:hover {
+			transform: translateY(-5px);
+			border-color: #F200B4;
+		}
+
+		.feature-card h3 {
+			color: #e09eff;
+			margin-bottom: 10px;
+			font-size: 20px;
+		}
+
+		.feature-card p {
+			color: #c8b8de;
+			font-size: 15px;
+		}
+
+		/* Members Section */
+		.members-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+			gap: 24px;
+		}
+
+		.member-card {
+			background: linear-gradient(145deg, rgba(138, 52, 222, 0.18), rgba(15, 6, 28, 0.9));
+			border: 1px solid rgba(198, 0, 219, 0.35);
+			border-radius: 16px;
+			padding: 30px 20px;
+			text-align: center;
+			transition: transform 0.25s ease, box-shadow 0.25s ease;
+		}
+
+		.member-card:hover {
+			transform: translateY(-6px);
+			box-shadow: 0 8px 24px rgba(138, 52, 222, 0.4);
+		}
+
+		.member-avatar {
+			width: 64px;
+			height: 64px;
+			margin: 0 auto 15px;
+			border-radius: 50%;
+			background: linear-gradient(135deg, #8A34DE, #F200B4);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 24px;
+			font-weight: bold;
+		}
+
+		.member-card h4 {
+			font-family: "Bahnschrift Condensed", Calibri, sans-serif;
+			font-size: 24px;
+			letter-spacing: 1px;
+		}
+
+		.member-card span {
+			font-size: 14px;
+			color: #c89eff;
+		}
+
+		/* Footer */
+		footer {
+			background: #0b0414;
+			border-top: 2px solid #8A34DE;
+			padding: 50px 60px 25px;
+			margin-top: 40px;
+		}
+
+		.footer-container {
+			max-width: 1200px;
+			margin: 0 auto;
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+			gap: 35px;
+			margin-bottom: 35px;
+		}
+
+		.footer-col h3 {
+			font-size: 20px;
+			margin-bottom: 14px;
+			color: #e09eff;
+		}
+
+		.footer-col p {
+			color: #b7a8cc;
+			font-size: 15px;
+		}
+
+		.footer-col ul {
+			list-style: none;
+		}
+
+		.footer-col ul li {
+			margin-bottom: 8px;
+		}
+
+		.footer-col ul a {
+			color: #b7a8cc;
+			font-size: 15px;
+			transition: color 0.2s ease;
+		}
+
+		.footer-col ul a:hover {
+			color: #F200B4;
+		}
+
+		.footer-bottom {
+			text-align: center;
+			padding-top: 20px;
+			border-top: 1px solid rgba(255, 255, 255, 0.1);
+			color: #8c7ca3;
+			font-size: 14px;
+		}
+
+		/* Mobile Responsiveness */
+		@media (max-width: 768px) {
+			header {
+				padding: 15px 25px;
+				flex-direction: column;
+				gap: 12px;
+			}
+
+			nav ul {
+				gap: 16px;
+				flex-wrap: wrap;
+				justify-content: center;
+			}
+
+			.hero, section, footer {
+				padding-left: 25px;
+				padding-right: 25px;
+			}
+		}
+	</style>
+</head>
+<body>
+
+	<!-- Header -->
+	<header>
+		<a href="index.html" class="logo">GAMING <span>HORIZON</span></a>
+		<nav>
+			<ul>
+				<li><a href="index.html">HOME</a></li>
+				<li><a href="sign up.html">SIGN UP</a></li>
+				<li><a href="games page.html">GAMES</a></li>
+				<li><a href="mylibrary.html">MY LIBRARY</a></li>
+				<li><a href="bag.html">BAG</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<!-- Hero Section -->
+	<div class="hero">
+		<div class="hero-content">
+			<div class="hero-badge">Next-Gen Deals • Instant Fun</div>
+			<h1>Play More.<br><span>Pay Less.</span></h1>
+			<p>
+				We provide Popular and Best Games to our Gamers at discounted prices, along with Exciting Offers and Heart-Winning Deals.
+			</p>
+			<a href="games page.html" class="get-now-btn">GET NOW</a>
+		</div>
+	</div>
+
+	<!-- Why Select Us Section -->
+	<section id="why-us">
+		<h2 class="section-title">WHY GAMING HORIZON?</h2>
+		<div class="title-bar"></div>
+
+		<div class="why-box">
+			We provide the World's great and high-demand games to our Gamers at the LOWEST Prices compared to others, 
+			to enjoy Crazy Non-Stop Gaming. We often gives Great Seasonal Discounts on our games along with heart-winning deals.
+		</div>
+
+		<div class="features-grid">
+			<div class="feature-card">
+				<h3>Lowest Prices</h3>
+				<p>Top AAA titles and fan favorites at unbeatable everyday discounts.</p>
+			</div>
+			<div class="feature-card">
+				<h3>Seasonal Deals</h3>
+				<p>Massive festive and seasonal drops so your library keeps growing.</p>
+			</div>
+			<div class="feature-card">
+				<h3>Lucky Giveaways</h3>
+				<p>Win exciting prizes and even score your favorite games for free.</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- Members Section -->
+	<section id="members">
+		<h2 class="section-title">TEAM</h2>
+		<div class="title-bar"></div>
+
+		<div class="members-grid">
+			<div class="member-card">
+				<div class="member-avatar">JR</div>
+				<h4>Jash Raghani</h4>
+				<span>Co-Creator</span>
+			</div>
+			<div class="member-card">
+				<div class="member-avatar">YM</div>
+				<h4>Yayha Momin</h4>
+				<span>Co-Analyser</span>
+			</div>
+			<div class="member-card">
+				<div class="member-avatar">PS</div>
+				<h4>Prem Sajnani</h4>
+				<span>Co-Supporter</span>
+			</div>
+		</div>
+	</section>
+
+	<!-- Footer -->
+	<footer>
+		<div class="footer-container">
+			<div class="footer-col">
+				<div class="logo" style="margin-bottom: 12px;">GAMING <span>HORIZON</span></div>
+				<p>Your ultimate destination for popular games, seasonal discounts, and exciting gamer giveaways.</p>
+			</div>
+
+			<div class="footer-col">
+				<h3>Quick Links</h3>
+				<ul>
+					<li><a href="index.html">Home</a></li>
+					<li><a href="games page.html">Games</a></li>
+					<li><a href="sign up.html">Sign Up</a></li>
+					<li><a href="#">My Library</a></li>
+				</ul>
+			</div>
+
+			<div class="footer-col">
+				<h3>Explore</h3>
+				<ul>
+					<li><a href="#why-us">Why Choose Us</a></li>
+					<li><a href="#members">Meet the Team</a></li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="footer-bottom">
+			© 2026 Gaming Horizon. Built by Jash Raghani, Prem Sajnani & Yayha Momin. All rights reserved.
+		</div>
+	</footer>
+
+</body>
+</html>

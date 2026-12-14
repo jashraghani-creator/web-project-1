@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Gaming Horizon | Human Fall Flat</title>
+	<style>
+		body {
+			margin: 0;
+			background-image: linear-gradient(to right, #6363af, #663684, #ef59c5);
+			font-family: Calibri, "Segoe UI", sans-serif;
+		}
+
+		/* Header */
+		header {
+			position: sticky;
+			top: 0;
+			width: 100%;
+			padding: 18px 60px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			background: rgba(13, 6, 24, 0.78);
+			backdrop-filter: blur(10px);
+			border-bottom: 1px solid rgba(198, 0, 219, 0.25);
+			z-index: 1000;
+			box-sizing: border-box;
+		}
+
+		header a {
+			text-decoration: none;
+			color: inherit;
+		}
+
+		.logo {
+			font-size: 24px;
+			font-weight: 800;
+			letter-spacing: 2px;
+			color: #ffffff;
+			text-shadow: 0 0 12px rgba(198, 0, 219, 0.8);
+		}
+
+		.logo span {
+			color: #C600DB;
+		}
+
+		nav ul {
+			list-style: none;
+			display: flex;
+			gap: 26px;
+			margin: 0;
+			padding: 0;
+		}
+
+		nav a {
+			font-size: 15px;
+			font-weight: 600;
+			letter-spacing: 1px;
+			color: #e2d9f3;
+			transition: color 0.25s ease, text-shadow 0.25s ease;
+		}
+
+		nav a:hover,
+		nav a.active {
+			color: #F200B4;
+			text-shadow: 0 0 10px rgba(242, 0, 180, 0.7);
+		}
+
+		/* Existing Page Styles */
+		h1, .title {
+			font-family: Calibri;
+			text-align: center;
+			color: white;
+		}
+
+		.container {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-direction: column;
+		}
+
+		#content {
+			text-align: justify;
+			margin-left: 60px;
+			margin-right: 60px;
+			color: white;
+		}
+
+		.font {
+			font-family: Calibri;
+		}
+
+		/* Modern Price & Purchase Card */
+		.purchase-card {
+			max-width: 460px;
+			margin: 60px auto;
+			padding: 32px 28px;
+			background: rgba(22, 8, 36, 0.75);
+			backdrop-filter: blur(12px);
+			border: 1px solid rgba(198, 0, 219, 0.35);
+			border-radius: 20px;
+			box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5), 0 0 25px rgba(138, 52, 222, 0.15);
+			text-align: center;
+			font-family: Calibri, "Segoe UI", sans-serif;
+		}
+
+		.discount-badge {
+			display: inline-block;
+			padding: 5px 14px;
+			font-size: 13px;
+			font-weight: 700;
+			letter-spacing: 1.5px;
+			text-transform: uppercase;
+			color: #ffffff;
+			background: linear-gradient(90deg, #8A34DE, #F200B4);
+			border-radius: 50px;
+			margin-bottom: 16px;
+			box-shadow: 0 0 12px rgba(242, 0, 180, 0.45);
+		}
+
+		.price-row {
+			display: flex;
+			align-items: baseline;
+			justify-content: center;
+			gap: 14px;
+			margin-bottom: 26px;
+		}
+
+		.current-price {
+			font-size: 42px;
+			font-weight: 800;
+			color: #ffffff;
+			letter-spacing: 1px;
+		}
+
+		.old-price {
+			font-size: 20px;
+			color: #a899c2;
+			text-decoration: line-through;
+		}
+
+		.action-buttons {
+			display: flex;
+			gap: 14px;
+			justify-content: center;
+		}
+
+		.btn {
+			flex: 1;
+			padding: 14px 20px;
+			font-size: 16px;
+			font-weight: 700;
+			letter-spacing: 1px;
+			text-decoration: none;
+			border-radius: 12px;
+			transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+			cursor: pointer;
+		}
+
+		.btn-buy {
+			color: #ffffff;
+			background: linear-gradient(135deg, #C600DB, #F200B4);
+			border: none;
+			box-shadow: 0 4px 15px rgba(242, 0, 180, 0.4);
+		}
+
+		.btn-buy:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 8px 25px rgba(242, 0, 180, 0.65);
+		}
+
+		.btn-bag {
+			color: #e2d9f3;
+			background: rgba(138, 52, 222, 0.15);
+			border: 1.5px solid rgba(198, 0, 219, 0.6);
+		}
+
+		.btn-bag:hover {
+			transform: translateY(-3px);
+			color: #ffffff;
+			background: rgba(198, 0, 219, 0.28);
+			box-shadow: 0 6px 20px rgba(198, 0, 219, 0.35);
+		}
+		.maintitle
+		{
+			font-family: Bahnschrift;
+			font-size: 60px;
+			text-align: center;
+			color: white;
+		}
+
+		/* Footer */
+		footer {
+			background: #0b0414;
+			border-top: 2px solid #8A34DE;
+			padding: 50px 60px 25px;
+			margin-top: 40px;
+			color: #ffffff;
+		}
+
+		.footer-container {
+			max-width: 1200px;
+			margin: 0 auto;
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+			gap: 35px;
+			margin-bottom: 35px;
+		}
+
+		.footer-col h3 {
+			font-size: 20px;
+			margin: 0 0 14px 0;
+			color: #e09eff;
+		}
+
+		.footer-col p {
+			color: #b7a8cc;
+			font-size: 15px;
+			line-height: 1.6;
+			margin: 0;
+		}
+
+		.footer-col ul {
+			list-style: none;
+			padding: 0;
+			margin: 0;
+		}
+
+		.footer-col ul li {
+			margin-bottom: 8px;
+		}
+
+		.footer-col ul a {
+			color: #b7a8cc;
+			font-size: 15px;
+			text-decoration: none;
+			transition: color 0.2s ease;
+		}
+
+		.footer-col ul a:hover {
+			color: #F200B4;
+		}
+
+		.footer-bottom {
+			text-align: center;
+			padding-top: 20px;
+			border-top: 1px solid rgba(255, 255, 255, 0.1);
+			color: #8c7ca3;
+			font-size: 14px;
+		}
+
+		@media (max-width: 768px) {
+			header {
+				padding: 15px 25px;
+				flex-direction: column;
+				gap: 12px;
+			}
+
+			nav ul {
+				gap: 16px;
+				flex-wrap: wrap;
+				justify-content: center;
+			}
+
+			footer {
+				padding-left: 25px;
+				padding-right: 25px;
+			}
+		}
+
+		@media (max-width: 480px) {
+			.purchase-card {
+				margin: 40px 20px;
+				padding: 24px 18px;
+			}
+			.action-buttons {
+				flex-direction: column;
+			}
+		}
+	</style>
+</head>
+<body>
+
+	<header>
+		<a href="index.html" class="logo">GAMING <span>HORIZON</span></a>
+		<nav>
+			<ul>
+				<li><a href="index.html">HOME</a></li>
+				<li><a href="sign up.html">SIGN UP</a></li>
+				<li><a href="games page.html">GAMES</a></li>
+				<li><a href="mylibrary.html">MY LIBRARY</a></li>
+				<li><a href="bag.html">BAG</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<br>
+	<h1 class="maintitle">HUMAN FALL FLAT</h1>
+	<br><br>
+	<h1>Game Overview</h1>
+	<hr width="5%" size="5%" color="#f849cf">
+	<br><br>
+	<div id="content" class="font">
+		Human: Fall Flat is a 2016 puzzle-platform game developed by Lithuanian studio No Brakes Games and published by Curve Digital. 
+		It was initially released for Microsoft Windows, macOS, and Linux in July 2016, and received ports for PlayStation 4, PlayStation 5,
+		Xbox One, Xbox Series X/S, Nintendo Switch, Google Stadia, and iOS and Android over the next several years and also was released on the Nintendo Switch 2 on 19 March 2026.<br>
+	<br>
+		The game received mixed reviews from critics, though the replayability of the puzzles and comedic animations were praised. The game has sold more than 58 million copies as of December 2025, 
+		making it one of the best selling video games of all-time. A sequel, Human: Fall Flat 2, is in development.
+	</div>
+	<br><br><br>
+	<div class="container">
+		<img style="width: 60%;" src="images\humanfallflat\human1.jpg" alt="main Image">
+	</div>
+	<br><br><br>
+	<h1>System Requirements</h1>
+	<hr width="5%" size="5%" color="#f849cf">
+	<br><br>
+	<ul type="disc">
+		<div style="margin-left: 60px;margin-right: 60px;color: white;" class="font">
+			<li><b>OS :</b> Window 7,8,10 64bit</li><br>
+			<li><b>CPU :</b> Core i5-2500K</li><br>
+			<li><b>RAM :</b> 8GB</li><br>
+			<li><b>GPU :</b> NVIDIA Geforce GTX 660</li><br>
+			<li><b>HDD :</b> 4GB</li><br>
+		</div>
+	</ul>
+	<br><br><br>
+	<h1 class="title">Game Trailer</h1>
+	<hr width="5%" size="5%" color="#f849cf">
+	<br><br>
+	<div class="container">
+		<video width="800" controls style="border-radius: 30px;">
+			<source src="videos\human_trailer.mp4" type="video/mp4">
+		</video>
+	</div>
+	<br><br><br>
+	<h1 class="title">Screenshots</h1>
+	<hr width="5%" size="5%" color="#f849cf">
+	<br><br><br>
+	<div class="container">
+		<img style="width: 60%;" src="images\humanfallflat\human2.jpg" alt="1st Image">
+	</div>
+	<br><br>
+	<div class="container">
+		<img style="width: 60%;" src="images\humanfallflat\human3.jpg" alt="2nd Image">
+	</div>
+	<br><br>
+	<div class="container">
+		<img style="width: 60%;" src="images\humanfallflat\human4.jpg" alt="3rd Image">
+	</div>
+	<br><br>
+	<div class="container">
+		<img style="width: 60%;" src="images\humanfallflat\human5.jpg" alt="4th Image">
+	</div>
+	<br><br>
+	<div class="container">
+		<img style="width: 60%;" src="images\humanfallflat\human6.jpg" alt="5th Image">
+	</div>
+
+	<div class="purchase-card">
+		<span class="discount-badge">SAVE 20%</span>
+		<div class="price-row">
+			<span class="current-price">Rs. 799</span>
+			<span class="old-price">Rs. 999</span>
+		</div>
+		<div class="action-buttons">
+			<a href="#" class="btn btn-buy">BUY NOW</a>
+			<a href="bag.html" class="btn btn-bag">ADD TO BAG</a>
+		</div>
+	</div>
+
+	<!-- Footer -->
+	<footer>
+		<div class="footer-container">
+			<div class="footer-col">
+				<div class="logo" style="margin-bottom: 12px;">GAMING <span>HORIZON</span></div>
+				<p>Your ultimate destination for popular games, seasonal discounts, and exciting gamer giveaways.</p>
+			</div>
+
+			<div class="footer-col">
+				<h3>Quick Links</h3>
+				<ul>
+					<li><a href="index.html">Home</a></li>
+					<li><a href="games page.html">Games</a></li>
+					<li><a href="sign up.html">Sign Up</a></li>
+					<li><a href="mylibrary.html">My Library</a></li>
+				</ul>
+			</div>
+
+			<div class="footer-col">
+				<h3>Explore</h3>
+				<ul>
+					<li><a href="index.html#why-us">Why Choose Us</a></li>
+					<li><a href="index.html#members">Meet the Team</a></li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="footer-bottom">
+			© 2026 Gaming Horizon. Built by Jash Raghani, Prem Sajnani & Yayha Momin. All rights reserved.
+		</div>
+	</footer>
+
+</body>
+</html>
